@@ -12,7 +12,7 @@ next-env.d.ts
 npm-debug.log*
 
 # visual regression
-/.visual-baseline/
-/test-results/
-/playwright-report/
-/blob-report/
+.visual-baseline/
+test-results/
+playwright-report/
+blob-report/
