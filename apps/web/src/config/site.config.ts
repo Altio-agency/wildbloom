@@ -22,7 +22,7 @@ export const siteConfig: SiteConfig = {
 
   contact: {
     phone: '+212 000 000 000',
-    email: 'contact@wildbloom.com',
+    email: 'contact@wildbloom-demo.com',
     whatsapp: '212000000000',
   },
 
