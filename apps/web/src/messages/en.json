@@ -61,7 +61,8 @@
     "hours": "Opening hours",
     "copyright": "© {year} {name}. All rights reserved.",
     "cashOnDelivery": "Cash on delivery",
-    "languageLabel": "Site language"
+    "languageLabel": "Site language",
+    "demoSite": "Demo site made by <link>Altio</link>"
   },
   "breadcrumbs": {
     "label": "Breadcrumb",

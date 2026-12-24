@@ -61,7 +61,8 @@
     "hours": "Horaires",
     "copyright": "© {year} {name}. Tous droits réservés.",
     "cashOnDelivery": "Paiement en espèces à la livraison",
-    "languageLabel": "Langue du site"
+    "languageLabel": "Langue du site",
+    "demoSite": "Site de démonstration réalisé par <link>Altio</link>"
   },
   "breadcrumbs": {
     "label": "Fil d’Ariane",

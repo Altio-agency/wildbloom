@@ -170,3 +170,20 @@
   align-items: center;
   gap: space(2);
 }
+
+.footerDemo {
+  margin-block-start: space(6);
+  padding-block-start: space(4);
+  border-block-start: token(border-thin) solid color(border);
+  color: color(text-muted);
+  text-align: center;
+  @include text(xs);
+}
+
+.footerDemoLink {
+  @include touch-target;
+  color: color(text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: token(underline-offset-md);
+}

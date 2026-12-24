@@ -128,6 +128,21 @@ export async function Footer() {
           </p>
           <LanguageSwitcher variant="full" label={t('languageLabel')} />
         </div>
+
+        <p className={styles.footerDemo}>
+          {t.rich('demoSite', {
+            link: (chunks) => (
+              <a
+                href="https://altioagency.com"
+                className={styles.footerDemoLink}
+                target="_blank"
+                rel="noopener"
+              >
+                {chunks}
+              </a>
+            ),
+          })}
+        </p>
       </Container>
     </footer>
   );
