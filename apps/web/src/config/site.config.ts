@@ -21,9 +21,9 @@ export const siteConfig: SiteConfig = {
   },
 
   contact: {
-    phone: '+212 6 00 00 00 00',
-    email: 'bonjour@wildbloom.example',
-    whatsapp: '212600000000',
+    phone: '+212 000 000 000',
+    email: 'contact@wildbloom.com',
+    whatsapp: '212000000000',
   },
 
   location: {

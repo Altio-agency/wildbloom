@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { useCart } from '@/features/cart/components/CartProvider';
+import { acceptOrders } from '@/config/orders';
 import { useRouter } from '@/i18n/navigation';
 import { cartSubtotal } from '@/lib/cart';
 import { shopClock } from '@/lib/delivery/schedule';
@@ -173,6 +174,8 @@ export function useCheckout() {
         setPlacing(false);
         return;
       }
+
+      if (!acceptOrders) throw new OrderFailedError('SLOT_UNAVAILABLE', true);
 
       const draft = buildOrderDraft(form, check.lines, clock, locale, siteConfig);
       const payment = await getPaymentProvider(draft.paymentMethod).process(draft);

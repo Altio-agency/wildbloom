@@ -16,7 +16,9 @@ test.beforeEach(async ({ page }) => {
   await prepare(page);
 });
 
-test('a customer browses, buys and receives a confirmation', async ({ page }) => {
+test('a customer browses, fills the checkout and is told the slot was just taken', async ({
+  page,
+}) => {
   const checkNoErrors = watchForErrors(page);
 
   // Browse: home → shop → product.
@@ -103,28 +105,13 @@ test('a customer browses, buys and receives a confirmation', async ({ page }) =>
   await page.getByRole('checkbox', { name: /J’accepte les conditions/ }).check();
   await placeOrder.click();
 
-  // Confirmation.
-  await expect(page).toHaveURL(/\/commande\/confirmation$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Merci Salma !' })).toBeVisible();
-  const confirmation = await textOf(page.getByRole('main'));
-  expect(confirmation).toMatch(/Commande n° WB-261110-\w{4}/);
-  expect(confirmation).toContain('Sous-total 1.540 MAD');
-  expect(confirmation).toContain('Livraison Gratuite');
-  expect(confirmation).toContain('À payer à la livraison 1.540 MAD');
-
-  // The recap for the shop has the same total.
-  const recap = page.getByRole('main').getByRole('link', { name: /WhatsApp/ });
-  const recapText = decodeURIComponent((await recap.getAttribute('href')) ?? '').replace(
-    /[  ]/g,
-    ' ',
-  );
-  expect(recapText).toContain('1.540 MAD');
-  expect(recapText).toContain('Yassine Test');
-
-  // The cart is empty afterwards, and going back to checkout offers nothing to re-order.
-  await expect(page.getByRole('link', { name: 'Panier, vide' })).toBeVisible();
-  await open(page, '/commande');
-  await expect(page.getByRole('main').getByText(/panier est vide/i)).toBeVisible();
+  // The last step is always refused (config/orders.ts): back to the delivery step, cart kept.
+  await expect(
+    page.getByText('Quelqu’un vient de prendre ce créneau. Choisissez-en un autre.'),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/\/commande$/);
+  await expect(page.getByLabel(/Adresse de livraison/)).toHaveValue('12 Boulevard Pasteur, Tanger');
+  await expect(page.getByRole('link', { name: /^Panier, 2 articles/ })).toBeVisible();
 
   checkNoErrors();
 });

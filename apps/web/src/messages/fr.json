@@ -370,7 +370,7 @@
       "PRICE_CHANGED": "Les prix ont changé depuis l’affichage de votre panier. Vérifiez le nouveau total, puis validez à nouveau.",
       "CUTOFF_PASSED": "L’heure limite pour une livraison aujourd’hui est passée. Choisissez un autre jour.",
       "DATE_UNAVAILABLE": "Ce jour de livraison n’est plus disponible. Choisissez-en un autre.",
-      "SLOT_UNAVAILABLE": "Ce créneau n’est plus disponible. Choisissez-en un autre.",
+      "SLOT_UNAVAILABLE": "Quelqu’un vient de prendre ce créneau. Choisissez-en un autre.",
       "IDEMPOTENCY_KEY_REUSED": "Votre commande a changé pendant l’envoi. Vérifiez-la et validez à nouveau.",
       "RATE_LIMITED": "Trop de tentatives en peu de temps. Patientez quelques minutes avant de réessayer."
     },
@@ -444,7 +444,7 @@
       "email": "Adresse e-mail invalide.",
       "date": "Choisissez un jour de livraison.",
       "slot": "Choisissez un créneau.",
-      "slotUnavailable": "Ce créneau n’est plus disponible, choisissez-en un autre.",
+      "slotUnavailable": "Quelqu’un vient de prendre ce créneau, choisissez-en un autre.",
       "terms": "Veuillez accepter les conditions pour commander."
     }
   },

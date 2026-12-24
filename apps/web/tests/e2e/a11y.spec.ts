@@ -86,8 +86,8 @@ for (const [device, viewport] of [
 
       await page.getByRole('checkbox', { name: /J’accepte les conditions/ }).check();
       await page.getByRole('button', { name: /^Commander/ }).click();
-      await expect(page).toHaveURL(/\/commande\/confirmation$/);
-      await expectAccessible(page, 'confirmation');
+      await expect(page.getByText(/Quelqu’un vient de prendre ce créneau\./)).toBeVisible();
+      await expectAccessible(page, 'checkout slot taken');
     });
   });
 }

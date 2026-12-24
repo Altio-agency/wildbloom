@@ -370,7 +370,7 @@
       "PRICE_CHANGED": "Prices changed since your cart was shown. Check the new total, then place your order again.",
       "CUTOFF_PASSED": "The cutoff for same-day delivery has passed. Choose another day.",
       "DATE_UNAVAILABLE": "This delivery day is no longer available. Choose another one.",
-      "SLOT_UNAVAILABLE": "This time slot is no longer available. Choose another one.",
+      "SLOT_UNAVAILABLE": "Someone just took this time slot. Choose another one.",
       "IDEMPOTENCY_KEY_REUSED": "Your order changed while it was being sent. Check it and place it again.",
       "RATE_LIMITED": "Too many attempts in a short time. Wait a few minutes before trying again."
     },
@@ -444,7 +444,7 @@
       "email": "Invalid email address.",
       "date": "Choose a delivery day.",
       "slot": "Choose a time slot.",
-      "slotUnavailable": "This time slot is no longer available, please choose another.",
+      "slotUnavailable": "Someone just took this time slot, please choose another.",
       "terms": "Please accept the terms to place your order."
     }
   },
